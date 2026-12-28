@@ -1,0 +1,26 @@
+:root{color-scheme:light;--bg:#f2f5f9;--panel:#fff;--panel2:#edf2f8;--line:#c7d2df;--muted:#526175;--text:#172b43;--blue:#2159a7;--green:#2159a7;--orange:#2159a7}
+body{background:var(--bg);color:var(--text);font-size:16px}
+.sidebar{background:#e8eef6;border-color:#c7d2df}
+.brand,.side-nav,.side-section p,.rates b{color:#263d59}.brand small,.eyebrow,.breadcrumb,.local-status{color:#526175}
+.side-nav{font-size:14px}.side-section p,.rates p{font-size:13px}
+.side-nav.active,.tabs button.active,.tabs button[aria-selected=true],.code-tabs .active{background:#2159a7!important;color:#fff!important}
+button,.secondary{background:#edf2f8;color:#213c60;border-color:#b3c3d5}
+.primary,.green,.orange{background:#2159a7!important;color:#fff!important;border-color:#2159a7}
+button:hover{filter:none;background:#dce7f4}.primary:hover,.green:hover,.orange:hover{background:#17477f!important}
+a{color:#18549c}input,select,textarea{background:#fff;color:#172b43;border-color:#a8b8ca}
+input:focus,select:focus,textarea:focus{border-color:#2159a7;box-shadow:0 0 0 3px #2159a722}
+.panel,.metric,.metric-card,.card,.history-item,.result-summary article,.quote-card,.quote-summary,.upload-box,dialog{background:#fff!important;color:#172b43;border-color:#c7d2df}
+.metric-icon,.avatar,.count,.tag,.badge{background:#e4edf8!important;color:#1d4d86!important;border-color:#bdcde0}
+.info-box,.workflow-guide,.notice,.formula{background:#edf3fb!important;color:#24466b!important;border-color:#b9cce3}
+.info-box strong,.money,.text-green,.text-orange,.positive,.result-summary strong{color:#184f90!important}
+th,thead{background:#e6edf6!important;color:#263d59!important}td{color:#263d59}tr{border-color:#d4dce6}
+.tabs button{background:#e5ebf3;color:#334e6f}.muted,small,header p,footer{color:#526175}
+pre{background:#edf2f8;color:#213c60}.dropzone{background:#f5f8fc!important;border-color:#9eafc3}
+.toast,#toast{background:#173e6c;color:#fff;border-color:#173e6c}
+canvas,#model{background:#f5f8fc!important}.negative,.error{color:#a52b30}
+h1{font-size:28px}h2{font-size:21px}h3{font-size:18px}
+.summary-row>span,.summary-row strong,.mini-stats strong,.bar-row,.chart-col b,.form-label,.settings-grid label,.cost-form summary,.workflow-guide p,.workflow-guide small,.panel p,.panel label,.panel small,.field-table td:nth-child(2){color:#354c68!important}.cost-heading,.quote-price{color:#184f90!important}.bar-track{background:#dce5f0}.bar-fill{background:#2159a7!important}.upload-zone{background:#f5f8fc;border-color:#a8b8ca}.summary-stat{background:#edf2f8;color:#213c60}.metric-icon{box-shadow:none}.metric strong{color:#172b43}.data-table tbody tr:hover{background:#edf3fb}
+body{font-size:18px}.side-nav{font-size:16px}.side-section p,.rates p{font-size:15px}.tabs button,.header-actions button,.side-bottom>button,button,input,select,textarea{font-size:16px}.data-table,.data-table th,.data-table td,.summary-row,.form-label,.settings-grid label,.cost-heading,.cost-form summary,.bar-row,.info-box,.info-box strong,.workflow-guide p{font-size:16px}.metric small,.metric p,header p,.panel-bottom,.badge,.tag{font-size:14px}.metric strong{font-size:25px}h1{font-size:30px}h2{font-size:23px}h3{font-size:20px}.summary-row{gap:12px}.bar-row{grid-template-columns:100px 1fr 45px}.info-box{line-height:1.8}.panel{overflow-wrap:anywhere}
+.metric strong{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;font-size:23px}.metric{min-width:0}.metric>div{min-width:0}
+#message:not(:empty){background:#e7f0fa;color:#24466b;border-color:#b9cce3}
+:root{--text:#101f33;--muted:#334155}body{color:#101f33}.panel p,.panel label,.panel small,.summary-row>span,.summary-row strong,.mini-stats strong,.bar-row,.chart-col b,.form-label,.settings-grid label,.cost-form summary,.workflow-guide p,.workflow-guide small,.field-table td:nth-child(2),td,th,.muted,small,header p,footer,.side-section p,.rates b,.eyebrow,.breadcrumb,.local-status,.metric p,.metric small{color:#23344c!important;font-weight:500}.panel h2,.panel h3,.metric strong,.quote-name{color:#102c4c!important;font-weight:700}.data-table td,.data-table th,.summary-row,.bar-row{font-weight:600}.side-nav{color:#243b57;font-weight:600}.info-box,.formula{color:#183656!important}.brand small{color:#334155}.side-nav.active{color:white!important}

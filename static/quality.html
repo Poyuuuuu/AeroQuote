@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>需求確認、訂單與品質驗證｜製造報價系統</title>
+  <link rel="stylesheet" href="/static/style.css?v=quality1">
+  <link rel="stylesheet" href="/static/quality.css?v=quality1">
+  <script defer src="/static/quality.js?v=quality1"></script>
+<link rel="stylesheet" href="/static/light-theme.css?v=1"></head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-icon">⬡</span><div>製造報價系統<small>AEROSPACE INTELLIGENCE</small></div></a>
+    <div class="side-section">
+      <div class="eyebrow">工作空間</div>
+      <a class="side-nav" href="/">報價工作台<small>讀圖、計價與 AI 回饋</small></a>
+      <a class="side-nav active" href="/quality">需求與訂單驗證<small>追問、趨勢、實際成本與評估</small></a>
+      <a class="side-nav" href="/modeling">2D 轉 3D<small>DXF 拉伸與 CAD 匯出</small></a>
+      <a class="side-nav" href="/process">加工製程優化<small>加工前後條件與結果</small></a>
+    </div>
+  </aside>
+  <main>
+    <header><div><div class="breadcrumb">製造報價系統</div><h1 id="title">需求與訂單驗證</h1><p id="subtitle">逐項確認需求，保留報價與驗證依據。</p></div><a class="secondary" href="/">返回報價工作台</a></header>
+    <nav class="tabs" aria-label="驗證功能">
+      <button data-view="requirements" class="active">需求追問與確認</button>
+      <button data-view="orders">歷史訂單與趨勢</button>
+      <button data-view="costs">預估與實際成本</button>
+      <button data-view="evaluation">生成式 AI 評估</button>
+    </nav>
+    <div id="message" role="status" aria-live="polite"></div>
+    <section class="view" id="requirements">
+      <div class="toolbar"><select id="sessions" aria-label="已儲存需求"></select><button id="loadSession" class="secondary">載入紀錄</button><button id="newSession" class="primary">建立新需求</button></div>
+      <div id="sessionContent"><div class="empty">從報價工作台按「開始需求追問」，即可帶入目前圖面與成本欄位。也可以建立新需求逐項填寫。</div></div>
+    </section>
+    <section class="view" id="orders" hidden>
+      <article class="panel">
+        <div class="toolbar"><label>資料來源<select id="orderMode"><option value="false">正式匯入訂單</option><option value="true">合成示範資料</option></select></label><button id="demo" class="secondary">載入示範資料</button><a class="secondary" href="/api/quality/orders/template">下載 CSV 欄位模板</a><button id="importOrders" class="primary">匯入 CSV／JSON</button><a class="secondary" href="/api/quality/orders/export">匯出正式資料</a></div>
+        <input type="file" id="ordersFile" accept=".csv,.json" hidden>
+        <p>同品名、材質、規格、數量與幣別分組比較。含稅價格依該筆稅率換算為未稅單價。</p>
+        <p id="orderSummary"></p>
+        <label>比較條件<select id="series"></select></label><div id="chartEmpty" class="empty" hidden></div><canvas id="trendChart" aria-label="歷史訂單未稅單價趨勢" role="img"></canvas>
+        <div id="ordersTable" class="table-scroll"></div>
+      </article>
+      <details class="panel"><summary>新增正式訂單與實際成本</summary>
+        <p>請填寫來源單號或文件名稱。實際成本各項以每件填寫，設置費也需先除以數量。</p>
+        <form id="orderForm"><div id="orderFields" class="form-grid"></div>
+          <details><summary>附上預估參數與實際成本，供差異核對</summary><label><input type="checkbox" id="includeCosts"> 本筆附有完整成本資料</label><div class="form-grid" id="costFields"></div></details>
+          <button class="green" type="submit">保存訂單</button>
+        </form>
+      </details>
+    </section>
+    <section class="view" id="costs" hidden>
+      <article class="panel"><h2>成本與工時差異</h2><p>使用歷史訂單頁的同一資料來源。需具備完整預估參數及五項實際每件成本，才會列入核對。</p><div id="costComparisons"></div></article>
+    </section>
+    <section class="view" id="evaluation" hidden>
+      <article class="panel"><h2>生成式 AI 回饋品質</h2><p>工作台成功產生的 AI 回饋會自動保存為待確認樣本。補上人工標準答案後可執行評估。</p>
+        <div id="evalStatus" class="info-box"></div>
+        <div class="toolbar"><select id="samples" aria-label="評估樣本"></select><button id="loadSample" class="secondary">編輯樣本</button><button id="newSample" class="secondary">新增樣本</button><button id="evalDemo" class="secondary">加入合成示範</button></div>
+        <form id="sampleForm"><input id="sampleId" type="hidden"><div class="form-grid">
+          <label class="full">使用者問題<textarea id="sampleQuestion" required></textarea></label>
+          <label class="full">系統實際回覆<textarea id="sampleResponse" required></textarea></label>
+          <label class="full">當次檢索內容（不同段落以空白行分隔）<textarea id="sampleContexts" required placeholder="貼上當次使用的案例內容與成本計算依據"></textarea></label>
+          <label class="full">人工標準答案<textarea id="sampleReference"></textarea></label>
+          <label>來源檔案／案件<input id="sampleSource" required></label><label>確認人員<input id="sampleReviewer"></label>
+        </div><label><input type="checkbox" id="sampleReviewed"> 已核對問題、檢索內容、回覆及標準答案</label><button type="submit" class="green">保存評估樣本</button></form>
+      </article>
+      <article class="panel"><h2>執行 RAGAs 評估</h2><p>三項平均分數各需達 0.8。使用 Ragas Faithfulness、AnswerRelevancy 與 ContextRelevance，報告保留套件版本、模型及資料集雜湊。</p>
+        <form id="evalForm"><div class="form-grid">
+          <label>資料集<select id="evalMode"><option value="false">已確認的正式樣本</option><option value="true">合成示範樣本</option></select></label>
+          <label>Gemini API Key<input type="password" id="evalKey" autocomplete="off" placeholder="後端已設定時可留空"></label>
+          <label>評估模型<input id="evalModel" value="gemini-3.1-flash-lite" required></label>
+          <label>嵌入模型<input id="embeddingModel" value="gemini-embedding-001" required></label>
+        </div><p>執行會呼叫 Google 模型與嵌入 API，使用你的 API 額度。金鑰僅用於本次請求。</p>
+        <button type="submit" class="primary" id="runEval">開始評估</button><a class="secondary" id="exportSamples" href="/api/quality/samples/export">下載已確認資料集</a></form>
+        <div id="evaluationResult" aria-live="polite"></div><div class="toolbar"><select id="runs" aria-label="歷次評估"></select><button id="loadRun" class="secondary">查看歷次報告</button></div>
+      </article>
+    </section>
+    <footer>製造報價系統</footer>
+  </main>
+</body>
+</html>

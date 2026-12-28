@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>計畫成果與測試 · AeroQuote</title>
+  <meta name="description" content="CNC 智慧估價分項計畫成果、成本試算與幾何分析驗證紀錄">
+  <link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/results.css">
+<link rel="stylesheet" href="/static/light-theme.css?v=1"></head>
+<body class="results-page">
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="brand-icon">⬡</span><div>製造報價系統<small>AEROSPACE INTELLIGENCE</small></div></a>
+  <div class="side-section"><div class="eyebrow">工作空間</div>
+    <a class="side-nav" href="/quality">需求與訂單驗證</a><a class="side-nav" href="/">▦ 報價工作台</a>
+    <a class="side-nav" href="/process">ϟ 加工製程優化</a>
+
+  </div>
+  <div class="side-section"><div class="eyebrow">本頁內容</div><a class="side-nav" href="#achievements">A. 分項計畫</a><a class="side-nav" href="#geometry">幾何分析成果</a></div>
+  <div class="side-bottom"><p class="muted">依專案測試與既有驗證紀錄整理</p></div>
+</aside>
+<main>
+  <header><div><div class="breadcrumb">航太加工製造 <span>/</span> 成果展示</div><h1>計畫成果與測試</h1><p>從工程圖分析到成本估價，呈現已完成的功能與可核對的驗證結果。</p></div><a class="return-link" href="/">進入估價工作台 ↗</a></header>
+  <section id="achievements" class="results-section" aria-labelledby="plan-title">
+    <div class="section-heading"><div><div class="eyebrow">CNC 智慧估價</div><h2 id="plan-title">A. 分項計畫</h2></div><span class="status-label">功能原型已完成</span></div>
+    <div class="achievement"><strong>01</strong><div><h3>完成一套 CNC 零件智慧估價系統</h3><p>整合工程圖辨識、人工校正、歷史案例檢索與成本計算，建立可操作的估價流程。</p></div></div>
+    <div class="achievement"><strong>02</strong><div><h3>提出一種整合式輔助估價方法</h3><p>結合幾何複雜度、相似案例檢索與規則式計價，提供成本明細及報價參考依據。</p></div></div>
+    <div class="achievement"><strong>03</strong><div><h3>建立五項幾何複雜度量化指標</h3><p>分析拓撲、轉角、曲率、碎形與結構特徵，以 0–10 分呈現幾何複雜度。</p></div></div>
+    <div class="achievement"><strong>04</strong><div><h3>完成人工確認與案例回饋機制</h3><p>保存校正內容、核定單價及確認紀錄，支援案件累積與後續檢索。</p></div></div>
+  </section>
+  <section id="geometry" class="results-section" aria-labelledby="geometry-title">
+    <div class="section-heading"><div><div class="eyebrow">合成 DXF 測試</div><h2 id="geometry-title">五項幾何指標與圖面分析</h2></div><span class="geometry-score">5.206 <small>/ 10</small></span></div>
+    <p class="scope-note">既有合成圖測試紀錄：6 個實體、113 個展開頂點。分數用於展示量化方法，尚未校準為實際加工難度。</p>
+    <div class="geometry-grid"><figure><a href="/static/assets/results/demo_geometry.png" target="_blank" rel="noopener"><img src="/static/assets/results/demo_geometry.png" alt="合成 DXF 測試圖，包含外框、三個圓、圓弧與樣條曲線" loading="lazy"></a><figcaption>合成測試圖面，可點擊放大</figcaption></figure><div class="component-list">
+      <div><label for="topo">Topo 拓撲 <span>0.473684 · 權重 30%</span></label><meter id="topo" min="0" max="1" value="0.473684">0.473684</meter></div>
+      <div><label for="turns">Turns 轉角 <span>0.336295 · 權重 20%</span></label><meter id="turns" min="0" max="1" value="0.336295">0.336295</meter></div>
+      <div><label for="curv">Curv 曲率 <span>0.839483 · 權重 20%</span></label><meter id="curv" min="0" max="1" value="0.839483">0.839483</meter></div>
+      <div><label for="fractal">Fractal 碎形 <span>0.513241 · 權重 15%</span></label><meter id="fractal" min="0" max="1" value="0.513241">0.513241</meter></div>
+      <div><label for="struct">Struct 結構 <span>0.442379 · 權重 15%</span></label><meter id="struct" min="0" max="1" value="0.442379">0.442379</meter></div>
+      <p class="muted">正規化分量加權後 × 10。Struct 權重為暫用設定，仍待校準。</p>
+      <a href="/static/assets/results/demo_geometry_analysis.json" download>下載幾何分析結果 JSON ↓</a>
+    </div></div>
+  </section>
+  <footer><span>AeroQuote · CNC 智慧估價分項計畫</span><span>成果整理日期：2026.10.28</span></footer>
+</main>
+</body></html>

@@ -1,0 +1,67 @@
+{
+  "complexity": 5.206,
+  "components": {
+    "Topo": 0.47368421052631576,
+    "Turns": 0.33629459125003675,
+    "Curv": 0.8394832595408817,
+    "Fractal": 0.5132408715167869,
+    "Struct": 0.4423791821561338
+  },
+  "raw": {
+    "Topo": 9.0,
+    "Turns": 5.066925578976689,
+    "Curv": 5.229879806553184,
+    "Fractal": 1.054404204223336,
+    "Struct": 119.0
+  },
+  "weights": {
+    "Topo": 0.3,
+    "Turns": 0.2,
+    "Curv": 0.2,
+    "Fractal": 0.15,
+    "Struct": 0.15
+  },
+  "saturation": {
+    "Topo": 10.0,
+    "Turns": 10.0,
+    "Curv": 1.0,
+    "Fractal": 1.0,
+    "Struct": 150.0
+  },
+  "entities": 6,
+  "vertices": 113,
+  "closed_cycles": 4,
+  "connected_components": 6,
+  "fractal_dimension": 1.0544,
+  "box_counts": [
+    [
+      8,
+      35
+    ],
+    [
+      16,
+      76
+    ],
+    [
+      32,
+      165
+    ],
+    [
+      64,
+      329
+    ],
+    [
+      128,
+      650
+    ]
+  ],
+  "warnings": [
+    "平面線網封閉迴圈不是已確認加工孔數；圖框、尺寸線與多視圖也可能增加分數。",
+    "PPT 的 Struct 權重未完整顯示，暫採 0.15；k 與各指標計算细節為本實作可調參數。"
+  ],
+  "skipped_entities": {},
+  "dxf_units": 4,
+  "circles": 3,
+  "curves": 2,
+  "text": ""
+}

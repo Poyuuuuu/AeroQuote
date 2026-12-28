@@ -1,0 +1,7 @@
+Flask>=3.1,<4
+ezdxf>=1.4,<2
+PyMuPDF>=1.26,<2
+matplotlib>=3.10,<4
+streamlit>=1.40,<2
+shapely>=2.0,<3
+build123d>=0.13,<0.14

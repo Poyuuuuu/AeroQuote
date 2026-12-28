@@ -1,0 +1,14 @@
+.venv/
+.venv-eval/
+.test-deps/
+__pycache__/
+*.pyc
+.env
+.env.*
+uploads/
+data/vision_cache/
+data/*.lock
+data/*.sqlite3*
+data/knowledge_base.csv
+tmp/
+.work/

@@ -1,0 +1,50 @@
+# AeroQuote｜CNC 圖面分析與報價工作台
+
+AeroQuote 是一套在本機執行的 CNC 加工報價工具。從工程圖預覽、規格確認和相似案例比較，到成本試算及人工核定，使用者可以在同一個工作台完成報價，並將確認過的案件存回案例庫。
+
+## 功能
+
+| 功能 | 操作內容 |
+| --- | --- |
+| 圖面分析 | 預覽 DXF、PDF 與圖片，計算 DXF 的五項幾何複雜度指標。可使用 Gemini 擷取圖面欄位，或匯入 JSON 後人工校正。 |
+| 案例檢索與計價 | 依材質、尺寸與加工特徵檢索案例。分項輸入材料、工時、設定、表面處理和其他費用，試算單件成本、未稅單價與含稅總額。 |
+| 需求與訂單驗證 | 保存需求修改及確認紀錄，匯入歷史訂單，比對預估與實際成本。 |
+| 2D 轉 3D | 將封閉 DXF 輪廓拉伸成實體，預覽並匯出 STEP 或 STL。 |
+| 加工製程比較 | 保存原始及調整後的加工條件與 NC 程式，比較填入的工時與成本。 |
+| AI 回饋 | 讓 Gemini 根據檢索和計價結果整理說明。可保留回饋樣本供人工審核及 Ragas 評估。 |
+
+## 快速開始
+
+需要 Python 3.11 以上。以下用 Windows PowerShell 在儲存庫根目錄執行。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
+```
+
+開啟 [報價工作台](http://127.0.0.1:8765/)。選擇「匯入與讀圖」，匯入 `data/corrected/示範固定板.json`，再依序確認規格、比較案例（包含草稿）並試算成本。初始案例、圖面與價格都是合成資料，可以離線操作。
+
+如需啟用 Gemini，請在啟動服務的同一個 PowerShell 設定金鑰。Flask 工作台也可在「AI 與連線設定」輸入金鑰。
+
+```powershell
+$env:GEMINI_API_KEY = "你的 Gemini API 金鑰"
+```
+
+如需使用 Streamlit 介面，執行下列命令後開啟 [連接埠 8501](http://127.0.0.1:8501/)。
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+案例檢索、規則計價及 CSV 保存可離線使用。
+
+## 資料與測試
+
+CSV 案例庫、SQLite 資料庫、上傳檔案及模型輸出會在本機使用時建立。計價輸入及核定金額由使用者確認。
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -v
+```
+
+如需在「需求與訂單驗證」使用 Ragas 評估，先執行 `powershell -ExecutionPolicy Bypass -File install_evaluation.ps1`，再於介面選擇已審核的評估資料。實際評估需要 Gemini 金鑰及 API 額度。
