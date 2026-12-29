@@ -77,6 +77,12 @@ AeroQuote 是一套在本機執行的 CNC 加工報價工具。從工程圖預�
 
 ![AeroQuote 需求與訂單驗證的兩個分頁畫面，上方是歷史訂單與單價趨勢，下方是預估和實際成本及工時的比較](docs/screenshots/order-cost-validation.png)
 
+### 生成式 AI 評估
+
+上方顯示合成報價樣本的提問、回覆、檢索內容與人工標準答案。下方的離線模擬報告顯示忠實度 **0.960**、回答相關性 **0.910**、情境相關性 **0.870**。這些預設分數用於示範報告畫面，實際評估分數須由評分模型產生。
+
+![AeroQuote 生成式 AI 評估畫面，包含合成樣本、人工標準答案，以及忠實度、回答相關性和情境相關性三項模擬分數](docs/screenshots/generative-ai-evaluation.png)
+
 ## 快速開始
 
 需要 Python 3.11 以上。以下用 Windows PowerShell 在儲存庫根目錄執行。

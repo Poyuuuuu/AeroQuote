@@ -25,4 +25,6 @@ body{font-size:18px}.side-nav{font-size:16px}.side-section p,.rates p{font-size:
 #message:not(:empty){background:#e7f0fa;color:#24466b;border-color:#b9cce3}
 .conversation p{background:#edf3fb}
 .conversation p.user{background:#eaf5f1;border-left-color:#31806d}
+#evaluationResult .result-grid>div{background:#edf3fb;border:1px solid var(--line);border-radius:6px;padding:14px 18px}
+#evaluationResult .result-grid strong{color:#184f90}
 :root{--text:#101f33;--muted:#334155}body{color:#101f33}.panel p,.panel label,.panel small,.summary-row>span,.summary-row strong,.mini-stats strong,.bar-row,.chart-col b,.form-label,.settings-grid label,.cost-form summary,.workflow-guide p,.workflow-guide small,.field-table td:nth-child(2),td,th,.muted,small,header p,footer,.side-section p,.rates b,.eyebrow,.breadcrumb,.local-status,.metric p,.metric small{color:#23344c!important;font-weight:500}.panel h2,.panel h3,.metric strong,.quote-name{color:#102c4c!important;font-weight:700}.data-table td,.data-table th,.summary-row,.bar-row{font-weight:600}.side-nav{color:#243b57;font-weight:600}.info-box,.formula{color:#183656!important}.brand small{color:#334155}.side-nav.active{color:white!important}
