@@ -35,6 +35,12 @@ AeroQuote 是一套在本機執行的 CNC 加工報價工具。從工程圖預�
 
 ![AeroQuote 的 2D 轉 3D 畫面，左側顯示已匯入的 DXF 和建模參數，右側顯示四孔板的 3D 預覽](docs/screenshots/dxf-to-3d.png)
 
+### 加工製程優化
+
+在「成果比較」核對調整前後的轉速、進給、刀具數量與加工成本。此合成範例的加工時間由 50 分鐘降至 40 分鐘，減少 20%。
+
+![AeroQuote 加工製程優化的成果比較畫面，並列原始與調整後的加工條件、加工時間與變化百分比](docs/screenshots/process-comparison.png)
+
 ## 快速開始
 
 需要 Python 3.11 以上。以下用 Windows PowerShell 在儲存庫根目錄執行。
