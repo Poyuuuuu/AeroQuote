@@ -52,8 +52,9 @@ def read_uploaded_pdf(image_url, filename, model=None, api_key=None):
     dxf_path=ROOT / 'uploads' / (match.group(1)+'.dxf')
     geometry=None
     if dxf_path.is_file():
+        import ezdxf
         from complexity import analyze_dxf
-        geometry=analyze_dxf(dxf_path)
+        geometry=analyze_dxf(ezdxf.readfile(dxf_path))
     options = {'api_key': api_key} if api_key else {}
     result = read_drawing(path, source_name=filename, model=model,geometry=geometry,**options)
     result['source_file'] = Path(str(filename).replace('\\','/')).name
