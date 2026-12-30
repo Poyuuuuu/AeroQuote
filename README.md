@@ -59,6 +59,12 @@ AeroQuote 是一套在本機執行的 CNC 加工報價工具。從工程圖預�
 
 ![AeroQuote AI 回饋歷史畫面，顯示保存的使用者問題、模擬報價回覆、引用案例與工具紀錄](docs/screenshots/ai-feedback-history.png)
 
+### 已儲存案例
+
+在報價工作台開啟「已儲存案例」，可查看案件狀態與單價。圖中人工確認的「示範支撐板」核定未稅單價為 NT$1,092.50，點選該列的「載入」可回到成本與報價頁查看原紀錄。
+
+![AeroQuote 已儲存案例清單，顯示人工確認的合成報價、核定單價及載入按鈕](docs/screenshots/saved-quote-cases.png)
+
 ### 2D 轉 3D
 
 匯入內建的四孔板 DXF，選擇 `PART` 圖層並設定 10 mm 拉伸厚度。建模後可旋轉查看 80 × 50 × 10 mm 的 3D 線框，或下載 STEP 與 STL。
