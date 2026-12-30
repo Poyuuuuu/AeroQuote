@@ -29,6 +29,12 @@ AeroQuote 是一套在本機執行的 CNC 加工報價工具。從工程圖預�
 
 ![AeroQuote 的匯入與讀圖畫面，顯示上傳後的合成 DXF 預覽、讀圖欄位摘要和幾何複雜度](docs/screenshots/dxf-import-reading.png)
 
+### AI 與連線設定
+
+在報價工作台開啟「AI 與連線設定」，可選擇模型供應商、填寫模型名稱，並調整 DXF 預覽的解析度、線寬與中文字型。合成範例顯示 Gemini（`gemini-3.1-flash-lite`）、150 DPI、線寬倍率 0.5 和 Microsoft JhengHei，API Key 欄位留空。
+
+![AeroQuote 的 AI 與連線設定，顯示 Gemini、模型名稱、DXF 渲染設定及空白的 API Key 欄位](docs/screenshots/ai-connection-settings.png)
+
 ### 規格確認
 
 匯入「示範固定板」的合成讀圖資料後，可比對原始欄位與人工校正值。圖中顯示 AL6061-T6 材質、兩個 Ø6 mm 孔的中心座標，以及人工校正後的 64 × 40 × 6 mm 主尺寸。一般公差與孔徑公差仍列為待確認事項。
