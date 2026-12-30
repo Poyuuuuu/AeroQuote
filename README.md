@@ -53,6 +53,12 @@ AeroQuote 是一套在本機執行的 CNC 加工報價工具。從工程圖預�
 
 ![AeroQuote 的 AI 回饋與核定畫面，顯示規則報價、人工核定欄位、模擬 AI 說明及引用的合成案例](docs/screenshots/ai-feedback-approval.png)
 
+### AI 回饋歷史
+
+從「查看已保存 AI 回饋」開啟合成案件的紀錄，可回顧原始提問、模擬 AI 報價回覆、引用案例 `DEMO-001`、已執行的查案例與計價工具，以及待確認的一般公差。
+
+![AeroQuote AI 回饋歷史畫面，顯示保存的使用者問題、模擬報價回覆、引用案例與工具紀錄](docs/screenshots/ai-feedback-history.png)
+
 ### 2D 轉 3D
 
 匯入內建的四孔板 DXF，選擇 `PART` 圖層並設定 10 mm 拉伸厚度。建模後可旋轉查看 80 × 50 × 10 mm 的 3D 線框，或下載 STEP 與 STL。

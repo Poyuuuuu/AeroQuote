@@ -1,1 +1,34 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 回饋紀錄</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/light-theme.css"><style>main{margin:0;width:100%;max-width:none;padding:30px}#record{line-height:1.8}#response{white-space:pre-wrap;font-size:20px}.record-meta{display:flex;gap:24px;flex-wrap:wrap}select{max-width:650px}</style></head><body><main><header><h1>生成式 AI 回饋紀錄</h1><a href="/">返回報價工作台</a></header><p><select id="records" aria-label="選擇已保存回饋"></select></p><article class="panel" id="record"><h2>AI 建議（待人工確認）</h2><p id="response"></p><div class="record-meta"><p id="references"></p><p id="tools"></p></div><details open><summary>待確認事項</summary><p id="pending"></p></details></article></main><script src="/static/feedback-history.js"></script></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI 回饋紀錄</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/light-theme.css">
+  <style>
+    main { margin: 0; width: 100%; max-width: none; padding: 30px; }
+    #record { line-height: 1.8; }
+    #question, #response { white-space: pre-wrap; font-size: 20px; }
+    .record-meta { display: flex; gap: 24px; flex-wrap: wrap; }
+    select { max-width: 650px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>生成式 AI 回饋紀錄</h1><a href="/">返回報價工作台</a></header>
+    <p><select id="records" aria-label="選擇已保存回饋"></select></p>
+    <article class="panel" id="record">
+      <section id="saved-question" hidden>
+        <h2>使用者問題</h2>
+        <p id="question"></p>
+      </section>
+      <h2>AI 建議（待人工確認）</h2>
+      <p id="response"></p>
+      <div class="record-meta"><p id="references"></p><p id="tools"></p></div>
+      <details open><summary>待確認事項</summary><p id="pending"></p></details>
+    </article>
+  </main>
+  <script src="/static/feedback-history.js"></script>
+</body>
+</html>
